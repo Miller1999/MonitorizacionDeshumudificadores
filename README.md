@@ -220,25 +220,4 @@ output/  # buildroot output
 
 ----
 
-## Contribuir
 
-1. Haz fork del repo
-2. Crea una rama: `git checkout -b feature/mi-cambio`
-3. Asegura que los cambios no incluyen archivos binarios ni credenciales
-4. Crea un PR con una descripción clara
-
-----
-
-## Licencia
-
-Proyecto educativo — sin licencia explícita. Añade un `LICENSE` si quieres permitir usos específicos.
-
-----
-
-Si quieres, puedo:
-
-- Añadir un `systemd` unit file de ejemplo para `fastapi-plants.service`.
-- Crear `.gitignore` en la raíz.
-- Mantener una copia de seguridad del README anterior en `README.orig.md`.
-
-Dime qué prefieres y lo añado.
