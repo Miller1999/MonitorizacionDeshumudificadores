@@ -11,7 +11,7 @@ import random
 from datetime import datetime
 
 # Configuración
-MQTT_BROKER = "localhost"
+MQTT_BROKER = "http://10.5.252.1"
 MQTT_PORT = 1883
 PLANTA_ID = 1  # Cambiar a 2 para simular la segunda planta
 

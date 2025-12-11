@@ -43,6 +43,8 @@ embebidos/
 ├── prueba-python/
 │   ├── app.py                # Backend FastAPI
 │   ├── database.py           # Módulo SQLite
+
+```
 # Sistema de Monitoreo y Control de Plantas IoT
 
 Proyecto que integra ESP32 (sensores y actuadores), un broker MQTT, un backend en Python (FastAPI + SQLite) y un dashboard web.
@@ -57,6 +59,41 @@ Este README está pensado para ser el `README.md` del repositorio Git y contiene
 
 ----
 
+----
+
+## Evidencia: servidores frontend + backend en ejecución
+
+La siguiente imagen muestra el sistema con el backend y el frontend funcionando (captura del navegador y la consola del servidor):
+
+![Sistema corriendo](./image.png)
+
+_Figura:_ Backend (Flask/FastAPI) escuchando en `:8000` y dashboard servido correctamente.
+
+----
+
+## `app_ll.py` — adaptación para LicheeRV Nano
+
+El archivo `prueba-python/app_ll.py` es la versión adaptada del backend que se creó para ejecutarse en la LicheeRV Nano con un footprint reducido. Cambios y motivos principales:
+
+- Reemplazo de FastAPI/uvicorn por **Flask** en `app_ll.py` para reducir dependencias y simplificar el arranque en entornos Buildroot con soporte limitado de paquetes Python.
+- Sirve el frontend estático desde `../prueba-front` usando `Flask.send_from_directory`, por lo que no hace falta un servidor HTTP adicional.
+- Conexión MQTT configurada a `localhost` (suponiendo que Mosquitto corre en la misma tarjeta LicheeRV).
+- Mantiene la lógica de persistencia en SQLite vía `database.py` y la lógica de control en `control_logic.py`.
+- El arranque es sencillo: `python3 app_ll.py` (no requiere `uvicorn` ni `--reload`).
+
+Recomendación para deploy en LicheeRV:
+
+```bash
+# copiar /opt/planta/prueba-python
+cd /opt/planta/prueba-python
+python3 -m venv /opt/planta-venv
+source /opt/planta-venv/bin/activate
+pip install paho-mqtt
+# (si deseas instalar dependencias adicionales, hacerlo aquí)
+nohup python3 app_ll.py &
+```
+
+Si quieres, puedo añadir un `systemd` unit file basado en `app_ll.py` para el arranque automático en la LicheeRV Nano.
 ## Contenido rápido
 
 - `esp32_planta/` - Firmware ESP32 (Arduino)
