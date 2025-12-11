@@ -257,4 +257,5 @@ output/  # buildroot output
 
 ----
 
+La imagen se encuentra en https://drive.google.com/file/d/1HVpTJxlS6YPo_hN2oXQ2BQ_QgdP0QA34/view?usp=sharing
 
